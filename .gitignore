@@ -1,0 +1,9 @@
+.openai/
+.firebase/
+.firebaserc
+node_modules/
+.env*
+*.log
+*serviceAccount*.json
+dist/assets/ChatGPT Image*.png
+dist/assets/member-artworks/artworks.json

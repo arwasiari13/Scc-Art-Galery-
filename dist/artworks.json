@@ -1,0 +1,66 @@
+[
+  {
+    "id": 14598,
+    "title": "The Beach at Sainte-Adresse",
+    "date_display": "1867",
+    "is_public_domain": true,
+    "artist_title": "Claude Monet",
+    "image_id": "95be2572-b53d-8e7b-abc9-10eb48d4fa5d"
+  },
+  {
+    "id": 16571,
+    "title": "Arrival of the Normandy Train, Gare Saint-Lazare",
+    "date_display": "1877",
+    "is_public_domain": true,
+    "artist_title": "Claude Monet",
+    "image_id": "0f1cc0e0-e42e-be16-3f71-2022da38cb93"
+  },
+  {
+    "id": 27992,
+    "title": "A Sunday on La Grande Jatte — 1884",
+    "date_display": "1884–86, border added 1888–89",
+    "is_public_domain": true,
+    "artist_title": "Georges Seurat",
+    "image_id": "2d484387-2509-5e8e-2c43-22f9981972eb"
+  },
+  {
+    "id": 20684,
+    "title": "Paris Street; Rainy Day",
+    "date_display": "1877",
+    "is_public_domain": true,
+    "artist_title": "Gustave Caillebotte",
+    "image_id": "f8fd76e9-c396-5678-36ed-6a348c904d27"
+  },
+  {
+    "id": 81558,
+    "title": "Acrobats at the Cirque Fernando (Francisca and Angelina Wartenberg)",
+    "date_display": "1879",
+    "is_public_domain": true,
+    "artist_title": "Pierre-Auguste Renoir",
+    "image_id": "321c45f5-22a3-84a2-44cc-cf66642d4cf2"
+  },
+  {
+    "id": 14655,
+    "title": "Two Sisters (On the Terrace)",
+    "date_display": "1881",
+    "is_public_domain": true,
+    "artist_title": "Pierre-Auguste Renoir",
+    "image_id": "3a608f55-d76e-fa96-d0b1-0789fbc48f1e"
+  },
+  {
+    "id": 28560,
+    "title": "The Bedroom",
+    "date_display": "1889",
+    "is_public_domain": true,
+    "artist_title": "Vincent van Gogh",
+    "image_id": "6644829f-f292-c5c4-a73c-0356a6fdbf0d"
+  },
+  {
+    "id": 14620,
+    "title": "Cliff Walk at Pourville",
+    "date_display": "1882",
+    "is_public_domain": true,
+    "artist_title": "Claude Monet",
+    "image_id": "b0effb1c-ff23-bbaa-f809-9fd94e31c1a0"
+  }
+]
