@@ -1,0 +1,255 @@
+/* The transparent PNG's painted area spans rows 200–469 of 724. */
+html { --ribbon-space: min(12vw, 188px); scroll-padding-top: 0; }
+header.ribbon {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 30;
+  display: block;
+  width: min(100%, 1560px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 2172 / 276;
+  margin: 0 auto;
+  padding: 0;
+  background: url("assets/navigation-ribbon.png") center 44% / 100% auto no-repeat;
+  pointer-events: none;
+}
+.ribbon .brand, .ribbon #navigation a, .ribbon #menu, .ribbon .account-links {
+  pointer-events: auto;
+}
+.ribbon .brand {
+  position: absolute;
+  left: 8%;
+  top: 17%;
+  width: 20.8%;
+  height: 45%;
+  min-width: 0;
+}
+.ribbon .account-links {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom)) 4px;
+  display: flex;
+  gap: 0;
+}
+.controls-arrow {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--light);
+}
+.controls-arrow svg {
+  padding: 4px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1px solid #c9a35fa8;
+  background: #280d24de;
+  transition: transform .22s;
+}
+.controls-arrow[aria-expanded="true"] svg { transform: rotate(180deg); }
+#display-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 10px;
+  transition: opacity .2s, transform .2s;
+}
+#display-controls[inert] {
+  position: absolute;
+  left: 46px;
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #display-controls, .controls-arrow svg { transition: none; }
+}
+.ribbon .fullscreen-toggle {
+  background: #280d24;
+  box-shadow: 0 2px 8px #13030f66;
+}
+.ribbon .fullscreen-toggle:hover { background: #552039; }
+@media (hover: hover) and (pointer: fine) {
+  header.ribbon {
+    position: fixed;
+    transition: top .32s ease-in-out;
+  }
+  /* Moving top keeps the fixed playback controls anchored to the viewport. */
+  header.ribbon.is-away:not(.is-revealed):not(:has(a:focus-visible, #menu:focus-visible, #navigation.open)) {
+    top: calc(-1 * min(12.71vw, 199px) - 2px);
+  }
+  @media (max-width: 860px) {
+    header.ribbon.is-away:not(.is-revealed):not(:has(a:focus-visible, #menu:focus-visible, #navigation.open)) {
+      top: -86px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header.ribbon { transition: none; }
+  }
+}
+@media (min-width: 861px) {
+  .ribbon #menu { display:none }
+  .ribbon #navigation {
+    position: absolute;
+    inset: 17% 8.6% 41% 28.8%;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 258fr 340fr 294fr 278fr 190fr;
+    gap: 0;
+    align-items: stretch;
+    background: none;
+  }
+  /* The lettering is part of the ribbon. Keep genuine links for keyboard and screen readers. */
+  .ribbon #navigation a {
+    display: block;
+    font-size: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+  }
+  .ribbon #navigation a:is(:hover,:focus-visible), .ribbon .brand:hover {
+    background: radial-gradient(ellipse, #ffe4a629, transparent 72%);
+  }
+  .ribbon a:focus-visible { outline-offset: -5px; }
+}
+@media (max-width: 860px) {
+  html { --ribbon-space: 84px; }
+  header.ribbon {
+    --silk: linear-gradient(100deg,#290e21,#511d39 25%,#361029 55%,#49152f 85%,#270c20);
+    --trim: linear-gradient(110deg,#a36a3d,#ffe3a2 25%,#ad753e 44%,#f8d890 72%,#9c6532);
+    aspect-ratio: auto;
+    height: 82px;
+    background: transparent;
+  }
+  .ribbon .brand {
+    position: fixed;
+    inset: 16px auto auto 0;
+    width: min(66vw, 290px);
+    height: 52px;
+    justify-content: center;
+    border-block: 3px solid transparent;
+    background: var(--silk) padding-box, var(--trim) border-box;
+    clip-path: polygon(0 0,100% 0,95% 50%,100% 100%,0 100%);
+  }
+  .ribbon .brand::before {
+    content: 'SCC Art Gallery';
+    font: 600 clamp(19px,5.9vw,27px)/1 Georgia,serif;
+    letter-spacing: 0;
+    color: #f5d594;
+    text-shadow: 0 2px 3px #160719;
+    white-space: nowrap;
+  }
+  .ribbon #menu, .ribbon #navigation {
+    position: fixed;
+    inset: 0 max(5vw,env(safe-area-inset-right)) auto auto;
+    border: 0;
+    border-inline: 3px solid transparent;
+    border-radius: 0;
+    background: var(--silk) padding-box, var(--trim) border-box;
+    color: #f5d594;
+    clip-path: polygon(0 0,100% 0,100% 100%,50% calc(100% - 13px),0 100%);
+    pointer-events: auto;
+  }
+  .ribbon #menu {
+    display: block;
+    width: clamp(70px,21vw,94px);
+    height: 78px;
+    font: 17px Georgia,serif;
+    padding: 0 0 11px;
+    z-index: 2;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon #menu, .ribbon .brand { transition: transform .24s ease; }
+  }
+  .ribbon.scrolling-down:not(.is-revealed) .brand:not(:focus-visible) {
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+  .ribbon.scrolling-down:not(.is-revealed) #menu[aria-expanded="false"]:not(:focus-visible) {
+    transform: translateY(-105%);
+    pointer-events: none;
+  }
+  .ribbon #menu::before {
+    content: '';
+    display: block;
+    margin: 0 auto 7px;
+    width: 19px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px,0 5px;
+  }
+  .ribbon #menu[aria-expanded=true]::before {
+    content: '×';
+    background: none;
+    box-shadow: none;
+    font-size: 26px;
+    height: 18px;
+    line-height: 16px;
+  }
+  .ribbon #navigation {
+    display: none;
+    width: min(254px,90vw);
+    max-height: calc(100dvh - 12px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 74px 18px 32px;
+    gap: 0;
+    box-shadow: inset 0 0 0 3px #240b20,inset 0 0 0 4px #d7ac6666;
+  }
+  .ribbon #navigation.open { display: flex; flex-direction: column; }
+  .ribbon #navigation a {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    font: 19px Georgia,serif;
+    color: #f7dba5;
+  }
+  .ribbon #navigation a + a { border-top: 1px solid #d7ac6659; }
+  .ribbon #navigation a:is(:hover,:focus-visible) { background: #ffffff0d; }
+  .ribbon:has(#navigation.open) .brand { visibility: hidden; }
+  .ribbon:has(#navigation.open)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #16071b85;
+    pointer-events: auto;
+  }
+}
+
+body:has(.hero) {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 88% 25%,#4337a354,transparent 62%),
+              radial-gradient(ellipse at 5% 85%,#a52f7a40,transparent 58%),
+              linear-gradient(115deg,#300f25,#32132f 55%,#21183f);
+  background-attachment: fixed;
+}
+body:has(.hero) :is(.hero,.section,.community-footer) {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+body:has(.hero) :is(.section,.community-footer)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(160px, 32vw);
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#daba80,transparent);
+}
+main:has(.hero) { padding-top: var(--ribbon-space); }
+main.artist-main { padding-top: calc(var(--ribbon-space) + 32px); }

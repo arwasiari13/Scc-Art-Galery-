@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, 'dist');
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+types['.mp3'] = 'audio/mpeg';
 http.createServer((req,res)=>{
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(req.url.split('?')[0])); }
