@@ -1,0 +1,23 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "studio": {
+      ".write": "root.child('adminSecret').isString() && newData.child('proof').isString() && newData.child('proof').val() != data.child('proof').val() && newData.child('proof').val().beginsWith(root.child('adminSecret').val())",
+      "catalog": { ".read": true },
+      "revision": { ".read": true },
+      "images": {
+        "$version": {
+          ".read": true,
+          ".validate": "newData.isString() && newData.val().length <= 1400000 && newData.val().beginsWith('data:image/webp;base64,')"
+        }
+      }
+    },
+    "likes": {
+      ".read": true,
+      "$id": {
+        ".write": "root.child('studio/catalog').child($id).exists() && newData.isNumber() && ((!data.exists() && newData.val() == 1) || newData.val() == data.val() + 1)"
+      }
+    }
+  }
+}
